@@ -1,0 +1,251 @@
+.about-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.about-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+}
+
+.about-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* Left Side: Typography */
+.about-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: #71717a;
+  text-transform: uppercase;
+}
+
+.about-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.about-title h1 {
+  font-size: 5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.about-title h1.about-title-secondary {
+  color: #52525b;
+}
+
+.about-description {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #a1a1aa;
+  max-width: 90%;
+  margin: 0;
+}
+
+.about-quote {
+  padding: 1.25rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-style: italic;
+  color: #d4d4d8;
+  font-size: 0.95rem;
+  max-width: 90%;
+  position: relative;
+}
+
+
+
+/* Buttons */
+.about-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-primary, .btn-secondary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: #ffffff;
+  color: #000000;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #e5e5e5;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Right Side: Profile Image */
+.about-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-image-container {
+  position: relative;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  padding: 1rem;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Bottom Side: Stat Cards */
+.about-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background-color: rgba(20, 20, 20, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 160px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  background-color: rgba(40, 40, 40, 0.6);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-5px);
+}
+
+.stat-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: #ffffff;
+}
+
+.stat-icon {
+  color: #a1a1aa;
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.stat-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  color: #a1a1aa;
+}
+
+.stat-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.stat-arrow {
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.stat-card:hover .stat-arrow {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-top {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .about-title h1 {
+    font-size: 4rem;
+  }
+  
+  .about-description, .about-quote {
+    max-width: 100%;
+  }
+  
+  .profile-image-container {
+    width: 350px;
+    height: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-title h1 {
+    font-size: 3rem;
+  }
+  
+  .about-bottom {
+    grid-template-columns: 1fr;
+  }
+  
+  .profile-image-container {
+    width: 280px;
+    height: 280px;
+  }
+}

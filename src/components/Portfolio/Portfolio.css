@@ -1,0 +1,211 @@
+.portfolio-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; 
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.portfolio-content {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.portfolio-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.portfolio-title {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.portfolio-subtitle {
+  color: #a1a1aa;
+  font-size: 1.125rem;
+  max-width: 600px;
+}
+
+/* Tabs Navigation */
+.portfolio-tabs-container {
+  background-color: rgba(20, 20, 20, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 100px;
+  padding: 0.5rem;
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.portfolio-tab {
+  padding: 1rem 3rem;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #71717a;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.portfolio-tab:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.portfolio-tab.active {
+  background-color: rgba(255, 255, 255, 0.1); /* Darker grey background for active */
+  color: #ffffff;
+}
+
+/* Tab Content Area */
+.portfolio-tab-content {
+  width: 100%;
+  min-height: 400px; /* Give it some height even when empty */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.empty-state {
+  color: #52525b;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .portfolio-title {
+    font-size: 2.5rem;
+  }
+  
+  .portfolio-tabs-container {
+    flex-direction: column;
+    width: 100%;
+    border-radius: 20px;
+  }
+  
+  .portfolio-tab {
+    width: 100%;
+    border-radius: 12px;
+  }
+}
+
+/* Grid Layouts */
+.projects-grid, .certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  padding: 1rem 0;
+}
+
+/* Card Styles */
+.project-card, .cert-card {
+  background: rgba(30, 33, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.project-card:hover, .cert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.project-image, .cert-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #0f1115;
+}
+
+.project-image img, .cert-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img,
+.cert-card:hover .cert-image img {
+  transform: scale(1.05);
+}
+
+.project-info, .cert-info {
+  padding: 1.5rem;
+}
+
+.project-info h3, .cert-info h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.project-info p {
+  color: #a0aec0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-links a {
+  color: #6366f1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.project-links a:hover {
+  color: #818cf8;
+}
+
+.cert-issuer {
+  color: #6366f1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.cert-date {
+  color: #718096;
+  font-size: 0.85rem;
+}
+
+.loading-state {
+  color: #a0aec0;
+  font-size: 1.1rem;
+}
